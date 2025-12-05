@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+
+<!-- Fuente moderna -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #002b5c, #0056c1, #0090ff);
+        background-size: 300% 300%;
+        animation: gradientShift 12s ease infinite;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .card {
+        backdrop-filter: blur(18px);
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 25px;
+        padding: 40px 50px;
+        max-width: 650px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        animation: fadeIn 1s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .icon {
+        width: 130px;
+        margin-bottom: 20px;
+        filter: drop-shadow(0 5px 12px rgba(0,0,0,0.35));
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0); }
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        line-height: 1.6;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="card">
+    <img class="icon" src="https://cdn-icons-png.flaticon.com/512/950/950118.png">
+    <h1>Bienvenido al Sistema de Termodinámica</h1>
+    <p>Explora las herramientas disponibles usando el menú superior.<br>
+    Elige entre <b>TermoIA</b> o el <b>Simulador</b> para comenzar.</p>
+</div>
+
+</body>
+</html>

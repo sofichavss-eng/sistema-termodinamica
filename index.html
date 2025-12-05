@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Termodinámica</title>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: #eef3ff;
+    }
+
+    /* ENCABEZADO */
+    header {
+        background: linear-gradient(90deg, #003a84, #0062d9, #008cff);
+        color: white;
+        padding: 22px 30px;
+        font-size: 1.9rem;
+        letter-spacing: .5px;
+        font-weight: 700;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .layout {
+        display: flex;
+        height: calc(100vh - 85px);
+    }
+
+    /* MENU DERECHA */
+    .sidebar {
+        width: 260px;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        padding: 35px 25px;
+        gap: 25px;
+        box-shadow: -4px 0 15px rgba(0,0,0,0.12) inset;
+    }
+
+    .sidebar button {
+        padding: 15px;
+        border-radius: 14px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        border: 2px solid #007bff33;
+        background: #f7f9ff;
+        color: #003a84;
+        cursor: pointer;
+        transition: .25s;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .sidebar button:hover {
+        background: linear-gradient(135deg, #007bff, #0050c8);
+        color: white;
+        transform: translateX(-4px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    /* AREA DE CONTENIDO FULL SCREEN */
+    .content {
+        flex: 1;
+        padding: 0;
+    }
+
+    iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-left: 1px solid #d1d9f0;
+    }
+
+</style>
+</head>
+<body>
+
+<header>Sistema de Termodinámica</header>
+
+<div class="layout">
+
+    <!-- BARRA DERECHA -->
+    <div class="sidebar">
+        <button onclick="cargar('termoIA/index.html')">TermoIA</button>
+        <button onclick="cargar('simulador/index.html')">Simulador</button>
+    </div>
+
+    <!-- PANTALLA PRINCIPAL GIGANTE -->
+    <div class="content">
+        <iframe id="visor" src="placeholder.html"></iframe>
+    </div>
+
+</div>
+
+<script>
+    function cargar(ruta) {
+        document.getElementById('visor').src = ruta;
+    }
+</script>
+
+</body>
+</html>
+

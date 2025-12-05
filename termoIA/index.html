@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>TERMO IA – Termodinámica Interactiva</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <header class="app-header">
+    <div class="logo">
+      TERMO <span>IA</span>
+    </div>
+    <p class="subtitle">Plataforma inteligente de Termodinámica · Chat · Teoría</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-panel="chatPanel">CHAT</button>
+    <button class="tab-btn" data-panel="theoryPanel">TEORÍA</button>
+  </nav>
+
+  <!-- PANEL CHAT PRINCIPAL -->
+  <section id="chatPanel" class="panel active">
+    <h2 class="section-title">Asistente de Termodinámica</h2>
+    <p class="section-subtitle">
+      Pregúntame teoría, pídeme ejercicios o dime que resuelva un problema paso a paso.
+    </p>
+
+    <div class="chat-main">
+      <div id="chatMainWindow" class="chat-window"></div>
+
+      <div class="chat-input-area">
+        <input
+          id="chatMainInput"
+          type="text"
+          placeholder="Escribe tu pregunta de termodinámica aquí..."
+        />
+        <button id="chatMainSendBtn">Enviar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL TEORÍA -->
+  <section id="theoryPanel" class="panel">
+    <h2 class="section-title">Teoría de Termodinámica</h2>
+    <p class="section-subtitle">
+      Explora los temas y consulta a la IA si algo no te queda claro.
+    </p>
+
+    <!-- Biblioteca de PDFs -->
+    <div class="pdf-library">
+      <h3>📚 Biblioteca de Termodinámica (PDFs originales)</h3>
+      <ul>
+        <li><a href="BD de termo/amd-apuntes-termodinamica-v3_0.pdf" target="_blank">Apuntes de Termodinámica v3.0</a></li>
+        <li><a href="BD de termo/ASM-FI-TS026.pdf" target="_blank">Fenómenos térmicos I (ASM-FI-TS026)</a></li>
+        <li><a href="BD de termo/ASM-FI-TS027.pdf" target="_blank">Fenómenos térmicos II (ASM-FI-TS027)</a></li>
+        <li><a href="BD de termo/LibroFísicaII (1).pdf" target="_blank">Física II para Ingeniería</a></li>
+        <li><a href="BD de termo/TERMO-NOTAS-2014.pdf" target="_blank">Notas de Termodinámica 2014</a></li>
+      </ul>
+    </div>
+
+    <div class="triple-layout">
+      <!-- Lista de temas -->
+      <aside class="sidebar">
+        <h3>Temas</h3>
+        <button class="sidebar-btn active" data-topic="intro">Introducción / ¿Qué es la termodinámica?</button>
+        <button class="sidebar-btn" data-topic="sistemas">Sistemas termodinámicos</button>
+        <button class="sidebar-btn" data-topic="variables_estado">Variables de estado</button>
+        <button class="sidebar-btn" data-topic="ley0">Ley Cero y temperatura</button>
+        <button class="sidebar-btn" data-topic="ley1">Primera Ley</button>
+        <button class="sidebar-btn" data-topic="ley2">Segunda Ley</button>
+        <button class="sidebar-btn" data-topic="ley3">Tercera Ley</button>
+        <button class="sidebar-btn" data-topic="procesos">Procesos termodinámicos</button>
+        <button class="sidebar-btn" data-topic="gas_ideal">Gas ideal</button>
+        <button class="sidebar-btn" data-topic="carnot">Ciclo de Carnot</button>
+        <button class="sidebar-btn" data-topic="cambiosfase">Cambios de fase</button>
+      </aside>
+
+      <!-- Contenido del tema -->
+      <article id="theoryContent" class="content-box">
+      </article>
+
+      <!-- IA lateral para teoría -->
+      <aside class="assistant-box">
+        <h3>IA Assistant – Teoría 🤖</h3>
+        <small>Haz preguntas específicas sobre el tema que estás estudiando.</small>
+        <div id="chatTheoryWindow" class="chat-window small"></div>
+        <div class="chat-input-area small">
+          <input
+            id="chatTheoryInput"
+            type="text"
+            placeholder="Pregunta sobre este tema..."
+          />
+          <button id="chatTheorySendBtn">OK</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</div>
+
+<script src="data/knowledgeBase.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/theory.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
